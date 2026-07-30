@@ -43,5 +43,16 @@ describe('HealthService', () => {
       const date = new Date(result.timestamp!);
       expect(date.toString()).not.toBe('Invalid Date');
     });
+
+    it('should handle error and return error status', async () => {
+      jest.spyOn(Date.prototype, 'toISOString').mockImplementationOnce(() => {
+        throw new Error('date error');
+      });
+
+      const result = await service.check();
+
+      expect(result.status).toBe('error');
+      expect(result.message).toBe('Health check failed');
+    });
   });
 });
