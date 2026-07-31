@@ -3,7 +3,8 @@ import cors from 'cors';
 import helmet from 'helmet';
 import morganMiddleware from './middlewares/logging.middleware';
 import { errorHandler, notFoundHandler } from './middlewares/error.middleware';
-import healthRouter from './controllers/health.controller';
+import { RegisterRoutes } from './routes';
+import { setupSwagger } from './config/swagger';
 
 export const createApp = (): express.Application => {
   const app = express();
@@ -19,13 +20,16 @@ export const createApp = (): express.Application => {
   // Logging
   app.use(morganMiddleware);
 
+  // Swagger docs
+  setupSwagger(app);
+
   // Health check root
   app.get('/ping', (req, res) => {
     res.status(200).json({ status: 'ok', message: 'pong' });
   });
 
-  // Routes
-  app.use('/api/v1', healthRouter);
+  // Tsoa routes
+  RegisterRoutes(app);
 
   // 404 handler
   app.use(notFoundHandler);
