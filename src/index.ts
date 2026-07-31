@@ -13,7 +13,7 @@ const startServer = async (): Promise<void> => {
   app.listen(config.app.port, () => {
     logger.info(`Server running on port ${config.app.port}`);
     logger.info(`Environment: ${config.env}`);
-    logger.info(`API docs: http://localhost:${config.app.port}/ping`);
+    logger.info(`API docs: http://localhost:${config.app.port}/api-docs`);
   });
 };
 

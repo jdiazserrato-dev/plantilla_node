@@ -1,6 +1,5 @@
 # Dependencies
 node_modules/
-package-lock.json
 
 # Build
 dist/
@@ -32,3 +31,7 @@ coverage/
 # Temp
 tmp/
 temp/
+
+# Tsoa generated files
+src/routes.ts
+src/swagger.json

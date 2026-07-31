@@ -1,25 +1,19 @@
-import { Router, Request, Response, NextFunction } from 'express';
+import { Controller, Get, Route, Tags } from 'tsoa';
 import { HealthService } from '../services/health.service';
+import { PingResponse, HealthCheckResponse } from '../dto/health-check.dto';
 
-const healthService = new HealthService();
-const healthRouter = Router();
+@Route('api/v1')
+@Tags('Health')
+export class HealthController extends Controller {
+  private healthService = new HealthService();
 
-healthRouter.get('/ping', (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const result = healthService.ping();
-    res.status(200).json(result);
-  } catch (error) {
-    next(error);
+  @Get('/ping')
+  ping(): PingResponse {
+    return this.healthService.ping();
   }
-});
 
-healthRouter.get('/health', async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const result = await healthService.check();
-    res.status(200).json(result);
-  } catch (error) {
-    next(error);
+  @Get('/health')
+  async health(): Promise<HealthCheckResponse> {
+    return this.healthService.check();
   }
-});
-
-export default healthRouter;
+}

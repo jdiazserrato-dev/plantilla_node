@@ -1,0 +1,20 @@
+{
+  "entryFile": "src/index.ts",
+  "noImplicitAdditionalProperties": "throw-on-extras",
+  "controllerPathGlobs": ["src/controllers/**/*.ts"],
+  "spec": {
+    "outputDirectory": "src",
+    "specVersion": 3,
+    "spec": {
+      "info": {
+        "title": "Template API Node",
+        "description": "API REST template with Express, TypeORM and MySQL",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "routes": {
+    "routesDir": "src",
+    "middleware": "express"
+  }
+}

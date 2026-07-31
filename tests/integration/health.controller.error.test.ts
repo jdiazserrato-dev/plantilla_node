@@ -1,6 +1,7 @@
 import request from 'supertest';
 import express from 'express';
 import { errorHandler } from '../../src/middlewares/error.middleware';
+import { RegisterRoutes } from '../../src/routes';
 import logger from '../../src/utils/logger';
 
 jest.spyOn(logger, 'info').mockImplementation(jest.fn() as any);
@@ -17,8 +18,6 @@ jest.mock('../../src/services/health.service', () => ({
   })),
 }));
 
-import healthRouter from '../../src/controllers/health.controller';
-
 beforeEach(() => {
   mockPing.mockReset().mockReturnValue({ status: 'ok', message: 'pong' });
   mockCheck.mockReset().mockResolvedValue({ status: 'ok', timestamp: new Date().toISOString(), uptime: 123 });
@@ -29,7 +28,7 @@ describe('HealthController - error paths', () => {
 
   beforeEach(() => {
     app = express();
-    app.use('/api/v1', healthRouter);
+    RegisterRoutes(app);
     app.use(errorHandler);
   });
 
